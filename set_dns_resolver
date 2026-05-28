@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+cd "${DIR}";
+
+sudo networksetup -setdnsservers "Wi-Fi" "" "" > /dev/null 2>&1
+
+if [[ "$1" == "Quad9" ]]; then
+	sudo networksetup -setdnsservers "Wi-Fi" "9.9.9.9" "149.112.112.112" "2620:fe::fe" "2620:fe::9"
+	echo "[DNS] Set Quad9"
+	exit 0;
+fi
+
+if [[ "$1" == "Google" ]]; then
+	sudo networksetup -setdnsservers "Wi-Fi" "8.8.8.8" "8.8.4.4" "2001:4860:4860::8888" "2001:4860:4860::8844"
+	echo "[DNS] Set Google"
+	exit 0;
+fi
+
+if [[ "$1" == "Cloudflare" ]]; then
+	sudo networksetup -setdnsservers "Wi-Fi" "1.1.1.1" "1.0.0.1" "2606:4700:4700::1111" "2606:4700:4700::1001"
+	echo "[DNS] Set Cloudflare"
+	exit 0;
+fi
+
+
+echo "[Err] Unknown Arguments. please set argument." > /dev/stderr
+echo "set_dns_resolver [Quad9|Google|Cloudflare]"  > /dev/stderr
+exit 1
